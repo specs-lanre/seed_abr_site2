@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Django
+db.sqlite3
+staticfiles/
+online_bank/settings.py
+# Environment
+.env
+venv/
+env/
+
+# OS
+.DS_Store

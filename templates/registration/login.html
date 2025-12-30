@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block pagecontent %}
+<div class="page-heading header-text" style="background-image: url('{% static 'assets/images/7.jpg' %}');
+ background-size: cover; background-position: center; padding: 60px 0;">
+<h4 class="mt-4">🌐 Online Banking</h4>
+  <div class="container">
+   
+    <!-- Account Signup Prompt -->
+    <div class="mb-4">
+      <p class="text-white">
+        Don't have an account?
+        <a href="/signup/" class="text-warning">Sign up to create your online banking account.</a>
+      </p>
+    </div>
+
+    <!-- Login Form -->
+    <div class="row">
+      <div class="col-md-6">
+        <form method="POST" class="bg-light p-4 rounded">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Submit</button>
+		  <div class="mt-3">
+          <a href="{% url 'password_reset' %}" class="btn btn-link">Forgot your password? Reset here</a>
+        </div>
+        </form>
+
+        <!-- Password Reset Link -->
+        
+      </div>
+
+      <!-- Online Banking Content -->
+      <div class="col-md-6 text-white">
+        
+        <p class="text-white">
+          Experience the power of online banking. In today’s fast-paced digital world, convenience isn’t just a luxury — it’s a necessity. Online banking delivers that convenience by transforming how individuals and businesses interact with their finances.
+        </p>
+        <p class="text-white">
+          No queues, no paperwork, no waiting — just instant, secure access to your money, anytime and anywhere.
+        </p>
+
+        <h5 class="mt-4">💡 What is Online Banking?</h5>
+        <p class="text-white">
+          Online banking (also called internet banking or digital banking) is a secure platform that allows users to perform banking transactions over the internet — from checking balances to transferring funds across continents.
+        </p>
+
+        <h5 class="mt-4">🚀 Why Millions Trust Online Banking</h5>
+        <ul>
+          <li><strong>✔ 24/7 Access:</strong> Bank on your time — not the bank’s hours.</li>
+          <li><strong>✔ Seamless Transactions:</strong> Pay bills, transfer money, and schedule payments easily.</li>
+          <li><strong>✔ Real-Time Updates:</strong> Stay informed with instant alerts and account tracking.</li>
+          <li><strong>✔ Total Account Control:</strong> Manage multiple accounts or freeze lost cards with ease.</li>
+          <li><strong>✔ Eco-Friendly:</strong> Go paperless with e-statements and digital receipts.</li>
+        </ul>
+
+        <h5 class="mt-4">🔐 Is Online Banking Safe?</h5>
+        <p class="text-white">
+          Yes — banks use advanced encryption, multi-factor authentication, AI-based fraud detection, and more to protect you.
+        </p>
+        <p class="text-white">Stay safe by following these tips:</p>
+        <ul>
+          <li>Use strong, unique passwords</li>
+          <li>Avoid public Wi-Fi when accessing your account</li>
+          <li>Enable SMS or email alerts</li>
+          <li>Monitor your transactions regularly</li>
+        </ul>
+
+        <h5 class="mt-4">📱 Beyond the Bank — Your Finance Hub</h5>
+        <ul>
+          <li>Apply for loans or credit cards instantly</li>
+          <li>Invest directly from your account</li>
+          <li>Use AI-powered budgeting tools</li>
+          <li>Connect with PayPal, Apple Pay, and more</li>
+        </ul>
+
+        <h5 class="mt-4">🌍 Bank Anytime. Anywhere.</h5>
+        <p class="text-white">
+          Whether at home, at work, or abroad — your bank goes with you. All you need is a secure internet connection.
+        </p>
+
+        <h5 class="mt-4">✅ Ready to Take Control?</h5>
+        <p class="text-white">
+          Step into the future with online banking — where security meets simplicity, and control meets convenience.
+        </p>
+
+        <p class="text-white mt-3">
+          <strong>💼 Explore. Empower. Elevate.</strong><br>
+          <em>Your money. Your rules. Your bank — redefined.</em>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

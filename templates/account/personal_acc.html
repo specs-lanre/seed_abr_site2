@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block pagecontent %}
+
+<!-- Add Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Fix spacing for the header section -->
+<style>
+.page-heading.header-text {
+    padding-top: 130px !important;
+    padding-bottom: 60px;
+}
+</style>
+
+<div class="page-heading header-text">
+    <div class="container">
+
+        <!-- User Info -->
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+                <h4>Welcome, {{ firstname }} {{ lastname }}</h4>
+                <p class="text-white">Email: {{ user.email }}</p>
+            </div>
+        </div>
+
+        <!-- Account Balance Section -->
+        <div class="row mt-4 justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                <h4 class="fw-bold mb-3">Account Balance</h4>
+
+                <p class="text-white">Account Holder: {{ firstname }} {{ lastname }}</p>
+                <p class="text-white">Account Type: {{ account_type }}</p>
+                <p class="text-white">Current Balance: ${{ balance }}</p>
+
+                <a href="/transfer/" class="btn btn-outline-success rounded-pill mt-2">
+                    Make Transfer
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Chart Section (OUTSIDE HEADER) -->
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body">
+                    <h5 class="fw-bold text-center mb-4">Account Activity Chart</h5>
+
+                    <canvas id="balanceChart" height="120"></canvas>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Chart Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ctx = document.getElementById('balanceChart').getContext('2d');
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+            datasets: [{
+                label: "Weekly Activity ($)",
+                data: [120, 150, 180, 160, 200, 180, 220],
+                backgroundColor: "rgba(0, 123, 255, 0.2)",
+                borderColor: "#007bff",
+                borderWidth: 2,
+                tension: 0.4,
+                fill: true,
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

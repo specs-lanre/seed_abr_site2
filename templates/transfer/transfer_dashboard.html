@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block pagecontent %}
+<div class="container mt-5">
+  <h2 class="mb-4">Transfer Dashboard</h2>
+
+  <h4>⚠️ Stalled Transfers (≥ 70%)</h4>
+  <table class="table table-dark table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Amount</th>
+        <th>Progress</th>
+        <th>Created</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in stalled_transfers %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.sender.username }}</td>
+        <td>${{ t.amount }}</td>
+        <td>{{ t.progress }}%</td>
+        <td>{{ t.created_at }}</td>
+        <td>
+          {% with t.status|upper as status %}
+  {% if status == 'PENDING' %}
+    <a href="{% url 'trans:cancel_transfer' t.id %}" class="btn btn-sm btn-danger">Cancel</a>
+  {% elif status == 'CANCELLED' %}
+    <a href="{% url 'trans:resume_transfer' t.id %}" class="btn btn-sm btn-success">Resume</a>
+  {% else %}
+    <span class="text-muted">N/A</span>
+  {% endif %}
+{% endwith %}
+
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">No stalled transfers.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h4 class="mt-5 text-danger">❌ Cancelled Transfers</h4>
+  <table class="table table-danger table-striped">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Amount</th>
+        <th>Cancelled At</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for t in cancelled_transfers %}
+      <tr>
+        <td>{{ t.id }}</td>
+        <td>{{ t.sender.username }}</td>
+        <td>${{ t.amount }}</td>
+        <td>{{ t.cancelled_at }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="4">No cancelled transfers.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>
+{% endblock %}

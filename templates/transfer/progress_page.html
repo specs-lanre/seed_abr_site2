@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+{% block pagecontent %}
+
+<div class="container my-5">
+  <div class="text-center mt-4">
+    <h2 class="text-success">Transfer Progress</h2>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress mb-3" style="height: 30px;">
+    <div id="progress-bar" class="progress-bar progress-bar-striped progress-bar-animated"
+         role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+      0%
+    </div>
+  </div>
+
+  <!-- Status Message -->
+  <div id="transfer-message" class="alert alert-info" role="alert">
+    Awaiting transfer update...
+  </div>
+
+  <!-- Countdown and Timestamp (when stalled) -->
+  <div id="stuck-details" class="text-white mt-3" style="display: none;">
+    <p id="timestamp"></p>
+    <p id="countdown-text"></p>
+  </div>
+
+  <!-- Initial Message (optional) -->
+  {% if messages %}
+    <div id="initial-message" class="alert alert-white">
+      {% for message in messages %}
+        {{ message }}
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>
+
+<!-- Styles -->
+<style>
+  #transfer-message {
+    font-size: 1.1rem;
+    transition: opacity 0.4s ease;
+  }
+
+  .dark-mode body {
+    background-color: #1e1e2f;
+    color: #ffffff;
+  }
+
+  .dark-mode #progress-container {
+    background-color: #555;
+  }
+
+  .dark-mode #progress-bar {
+    background-color: #27ae60;
+    color: #fff;
+  }
+
+  .dark-mode .alert {
+    background-color: #2e2e3e;
+    color: white;
+    border: none;
+  }
+</style>
+
+<!-- Script -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let sameProgressCount = 0;
+    let lastProgress = 0;
+    let transferComplete = false;
+
+    let shownMilestones = {
+      10: false,
+      20: false,
+      30: false,
+      40: false,
+      50: false,
+      60: false,
+      70: false
+    };
+
+    const progressBar = document.getElementById("progress-bar");
+    const messageBox = document.getElementById("transfer-message");
+    const timestampBox = document.getElementById("timestamp");
+    const countdownText = document.getElementById("countdown-text");
+    const stuckDetails = document.getElementById("stuck-details");
+    const initialMessage = document.getElementById("initial-message");
+
+    function showMilestoneMessage(message, type = 'info') {
+      messageBox.className = 'alert alert-' + type;
+      messageBox.textContent = message;
+    }
+
+    function startCountdown(seconds) {
+      stuckDetails.style.display = 'block';
+      let timeLeft = seconds;
+      const interval = setInterval(() => {
+        countdownText.textContent = `⏳ Redirecting to support page in ${timeLeft--} seconds...`;
+        if (timeLeft < 0) {
+          clearInterval(interval);
+          window.location.href = "/support/";
+        }
+      }, 1000);
+    }
+
+    const interval = setInterval(() => {
+      if (transferComplete) {
+        clearInterval(interval);
+        return;
+      }
+
+      fetch("/get-transfer-progress/")
+        .then(res => res.json())
+        .then(data => {
+          const progress = data.progress;
+          progressBar.style.width = progress + "%";
+          progressBar.textContent = progress + "%";
+          progressBar.setAttribute("aria-valuenow", progress);
+
+          // Detect stall
+          if (progress === lastProgress) {
+            sameProgressCount++;
+          } else {
+            lastProgress = progress;
+            sameProgressCount = 0;
+          }
+
+          // Milestone Messages
+          if (progress >= 10 && !shownMilestones[10]) {
+            showMilestoneMessage("🔄 Initializing transfer...", "primary");
+            shownMilestones[10] = true;
+          }
+          if (progress >= 20 && !shownMilestones[20]) {
+            showMilestoneMessage("🔍 Verifying account information...", "info");
+            shownMilestones[20] = true;
+          }
+          if (progress >= 30 && !shownMilestones[30]) {
+            showMilestoneMessage("💸 Funds reserved and ready for processing...", "info");
+            shownMilestones[30] = true;
+          }
+          if (progress >= 40 && !shownMilestones[40]) {
+            showMilestoneMessage("📤 Transfer initiated through the banking network...", "info");
+            shownMilestones[40] = true;
+          }
+          if (progress >= 50 && !shownMilestones[50]) {
+            showMilestoneMessage("🌐 Processing through global payment systems...", "info");
+            shownMilestones[50] = true;
+          }
+          if (progress >= 60 && !shownMilestones[60]) {
+            showMilestoneMessage("🔁 Awaiting final confirmation...", "info");
+            shownMilestones[60] = true;
+          }
+
+          // Stalled Transfer
+          if ((progress >= 70 || sameProgressCount >= 5) && !shownMilestones[70]) {
+            transferComplete = true;
+            shownMilestones[70] = true;
+
+            showMilestoneMessage("⚠️ Transfer stalled at 70%. Please contact support.", "warning");
+
+            if (initialMessage) initialMessage.style.display = "none";
+
+            const now = new Date();
+            timestampBox.textContent = `🕒 Stalled at: ${now.toLocaleString()}`;
+            startCountdown(10);
+          }
+        })
+        .catch(error => {
+          console.error("Fetch error:", error);
+          clearInterval(interval);
+          showMilestoneMessage("❌ Error retrieving transfer status.", "danger");
+        });
+    }, 1000);
+  });
+</script>
+
+{% endblock %}

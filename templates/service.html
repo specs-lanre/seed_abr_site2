@@ -1,0 +1,127 @@
+ {% extends 'base.html' %} {% load static %} {% block pagecontent %}
+ 
+   <!-- Page Content -->
+    <div class="page-heading header-text">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-12">
+            <h1>{{subtitle}}</h1>
+            <span>Several years of experience</span>
+          </div>
+        </div>
+    </div>
+
+    <div class="single-services">
+      <div class="container">
+        <div class="row" id="tabs">
+          <div class="col-md-4">
+            <ul>
+              <li><a href='#tabs-1'>Online Banking <i class="fa fa-angle-right"></i></a></li>
+              <li><a href='#tabs-2'>Vault Service <i class="fa fa-angle-right"></i></a></li>
+              <li><a href='#tabs-3'>Investment <i class="fa fa-angle-right"></i></a></li>
+              <li><a href='#tabs-4'>Loan Service<i class="fa fa-angle-right"></i></a></li>
+			  <li><a href='#tabs-5'>Crypto Trading<i class="fa fa-angle-right"></i></a></li>
+            </ul>
+			 <br>
+			  <div>
+			  <ul>
+			  <li><a href="{% url 'pages:aboutpage' %}">About Us <i class="fa fa-angle-right"></i></a></li>
+			  <li><a href="{% url 'pages:contactpage' %}">Contact Us <i class="fa fa-angle-right"></i></a></li>
+			  </ul>
+			</div>
+          </div>
+          <div class="col-md-8">
+            <section class='tabs-content'>
+              <article id='tabs-1'>
+                <img src="{% static 'assets/images/8.jpg' %}" alt="" style="width: 740px; height: 400px; object-fit: cover;">
+				
+                <p class="text-white">
+				<h4>💳 Online Banking</h4>
+          Experience the power of online banking. In today’s fast-paced digital world, convenience isn’t just a luxury — it’s a necessity. Online banking delivers that convenience by transforming how individuals and businesses interact with their finances.
+        </p>
+        <p class="text-white">
+          No queues, no paperwork, no waiting — just instant, secure access to your money, anytime and anywhere.
+        </p>
+
+        <h5 class="mt-4">💡 What is Online Banking?</h5>
+        <p class="text-white">
+          Online banking (also called internet banking or digital banking) is a secure platform that allows users to perform banking transactions over the internet — from checking balances to transferring funds across continents.
+        </p>
+
+        <h5 class="mt-4">🚀 Why Millions Trust Online Banking</h5>
+        <ul>
+          <li><strong>✔ 24/7 Access:</strong> Bank on your time — not the bank’s hours.</li>
+          <li><strong>✔ Seamless Transactions:</strong> Pay bills, transfer money, and schedule payments easily.</li>
+          <li><strong>✔ Real-Time Updates:</strong> Stay informed with instant alerts and account tracking.</li>
+          <li><strong>✔ Total Account Control:</strong> Manage multiple accounts or freeze lost cards with ease.</li>
+          <li><strong>✔ Eco-Friendly:</strong> Go paperless with e-statements and digital receipts.</li>
+        </ul>
+
+				<a href="{% url 'login' %}">Read More </a>
+              </article>
+			  
+              <article id='tabs-2'>
+                <img src="{% static 'assets/images/9.jpg' %}" alt="" style="width: 700px; height: 400px; object-fit: cover;">
+                <h4>🔐Vault Service</h4>
+                <p class="text-white">Vault Handling — Ultimate Security for Your Valuables
+                 Our state-of-the-art vault services provide both physical and digital asset protection:
+
+                High-security physical storage for cash, documents, and other valuables
+Encrypted digital vaults for sensitive data and cryptocurrency keys
+Real-time access logs and multi-layer authentication
+Your trust is our most valuable asset, and we guard it with industry-leading security protocols..</p>
+				<a href="{% url 'pages:aboutpage' %}">Read More </a>
+              </article>
+              <article id='tabs-3'>
+                <img src="{% static 'assets/images/single_service_03.jpg' %}" alt="">
+                <h4>💼Investment</h4>
+                 Investment Opportunities — Build Wealth with Confidence
+Navigate the markets with expert-backed tools and advisory. Whether you're a beginner or a seasoned investor, we offer:
+
+Personalized investment portfolios
+Real estate and fixed income investment plans
+Stocks, ETFs, and mutual fund access
+AI-driven financial planning tools
+Let your money work harder while you focus on what matters most.
+				<a href="{% url 'pages:aboutpage' %}">Read More </a>
+              </article>
+              <article id='tabs-4'>
+                <img src="{% static 'assets/images/single_service_04.jpg' %}" alt="">
+                <h4>💰Loan Service</h4>
+                <p class="text-white"> Loan Services — Tailored Financing When You Need It
+Get the financial support you need with fast, flexible, and fair lending:
+
+Personal loans
+Business expansion loans
+Emergency and payday advance options
+Transparent interest rates and flexible repayment terms
+We believe in responsible lending that empowers your journey, not burdens it.</p>
+				<a href="{% url 'pages:aboutpage' %}">Read More </a>
+              </article>
+			  
+			  <article id='tabs-5'>
+			    <img src="{% static 'assets/images/10.jpg' %}" alt="" style="width: 740px; height: 400px; object-fit: cover;">
+                <h4>🪙Crypto Trading</h4>
+                <p class="text-white">  Crypto Trading — Step into the Future of Finance
+Stay ahead of the curve with our secure and easy-to-use crypto trading platform:
+
+Buy, sell, and hold top cryptocurrencies (Bitcoin, Ethereum, and more)
+Real-time market data and analytics
+Integrated wallets and secure storage
+24/7 trading support and compliance
+Whether you're a crypto-curious beginner or a blockchain enthusiast, we make digital assets accessible and safe.
+
+</p>
+				<a href="{% url 'pages:aboutpage' %}">Read More </a>
+              </article>
+            </section>
+          </div>
+        </div>
+      </div>
+	
+    </div>
+
+    
+</div>
+
+{% endblock %}

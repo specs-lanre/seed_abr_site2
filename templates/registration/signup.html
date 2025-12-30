@@ -1,0 +1,22 @@
+{% extends 'base.html' %} {% load static %} {% block pagecontent %}
+
+  <div class="page-heading header-text">
+  <div class="container">
+    <h3>{{ subtitle }}</h3>
+    
+    <div class="row">
+      <div class="col-md-6 offset-md-3">
+        <form method="POST">
+          {% csrf_token %}
+          {{ form.as_p }}
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block pagecontent %}
+
+<div class="page-heading header-text">
+
+<div class="d-flex" id="wrapper">
+
+
+  <div id="page-content-wrapper" class="p-4" style="flex: 1;">
+
+    <h2>Edit Account — {{ account.firstname }} {{ account.lastname }}</h2>
+
+    <form method="POST" class="mt-4">
+        {% csrf_token %}
+
+        <!-- Show Initial Deposit -->
+        <div class="mb-3">
+            <label class="form-label">Initial Deposit</label>
+            <input type="text" class="form-control" value="{{ account.deposit }}" disabled>
+        </div>
+
+        <!-- Allow Admin to Edit Balance -->
+        <div class="mb-3">
+            <label class="form-label">Account Balance</label>
+            <input type="text" name="balance" step="0.01" class="form-control"
+                   value="{{ account.balance }}" required>
+        </div>
+
+        <button class="btn btn-success">Update Balance</button>
+        <a href="{% url 'pages:manage_balance' %}" class="btn btn-secondary">Back</a>
+
+    </form>
+
+  </div>
+
+</div>
+
+</div>
+
+{% endblock %}

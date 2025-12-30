@@ -1,0 +1,76 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header bg-info text-white">
+          <h4>Transfer Status</h4>
+        </div>
+        <div class="card-body">
+          <div class="text-center mb-4">
+            <h5>
+              Sending ${{ transfer.amount }} to {{ transfer.recipient_name }}
+            </h5>
+            <p>Reference: {{ transfer.reference }}</p>
+          </div>
+
+          <div class="progress mb-3" style="height: 30px">
+            <div
+              id="progress-bar"
+              class="progress-bar progress-bar-striped progress-bar-animated"
+              role="progressbar"
+              style="width: {{ transfer.progress }}%"
+            >
+              {{ transfer.progress }}%
+            </div>
+          </div>
+
+          <div id="status-message" class="text-center">
+            {% if transfer.status == 'completed' %}
+            <div class="alert alert-success">
+              Transfer completed successfully!
+            </div>
+            <a href="{% url 'dashboard' %}" class="btn btn-primary">
+              Back to Dashboard
+            </a>
+            {% else %}
+            <p class="text-muted" id="status-text">
+              Processing your transfer...
+            </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+      {% if transfer.status != 'completed' %}
+          const progressBar = document.getElementById('progress-bar');
+          const statusText = document.getElementById('status-text');
+
+          function checkProgress() {
+              fetch("{% url 'transfer_progress' transfer.id %}")
+                  .then(response => response.json())
+                  .then(data => {
+                      progressBar.style.width = data.progress + '%';
+                      progressBar.textContent = data.progress + '%';
+
+                      if (data.completed) {
+                          progressBar.classList.remove('progress-bar-animated', 'progress-bar-striped');
+                          statusText.innerHTML = '<div class="alert alert-success">Transfer completed successfully!</div>' +
+                                                '<a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>';
+                      } else {
+                          setTimeout(checkProgress, 1000);
+                      }
+                  });
+          }
+
+          // Start checking progress
+          setTimeout(checkProgress, 1000);
+      {% endif %}
+  });
+</script>
+{% endblock %}

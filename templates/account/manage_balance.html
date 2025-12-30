@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block pagecontent %}
+
+<div class="page-heading header-text">
+
+<div class="d-flex" id="wrapper">
+
+  <!-- Sidebar -->
+x
+  <!-- Content -->
+  <div id="page-content-wrapper" class="p-4" style="flex: 1;">
+
+    <h1 class="mb-4">Manage Account Balances</h1>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Account Type</th>
+                <th>Balance</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for acc in accounts %}
+            <tr>
+                <td>{{ acc.firstname }} {{ acc.lastname }}</td>
+                <td>{{ acc.email }}</td>
+                <td>{{ acc.account_type }}</td>
+                <td>${{ acc.balance }}</td>
+                <td>
+                    <a href="{% url 'pages:edit_balance' acc.id %}" class="btn btn-primary btn-sm">
+                        Edit Balance
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+</div>
+{% endblock %}

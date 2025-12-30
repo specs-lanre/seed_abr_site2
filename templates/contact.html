@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block pagecontent %}
+
+<div class="page-heading header-text">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12">
+        <h1>{{subtitle}}</h1>
+        <span>Let’s connect and explore financial solutions tailored for you</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Contact Content -->
+<div class="container py-5 mt-4">
+  <div class="row gy-5">
+    
+    <!-- Left Column: Company Contact Info -->
+    <div class="col-lg-5">
+      <div class="bg-dark text-white p-4 rounded shadow">
+        <h4 class="mb-3">📍 Our Office</h4>
+        <p class="text-white"><strong>Bank of America</strong><br>
+        address: 136 N. Los Robles Avenue Pasadena, CA 91101 
+		Los Angeles
+        California, USA</p>
+
+        <h5 class="mt-4">📞 Call Us</h5>
+        <p class="text-white">Customer Care: <a href="tel:++1(210)917-5972" class="text-warning">+1(210)917-5972</a></p>
+
+        <h5 class="mt-4">📧 Email</h5>
+        <p class="text-white"><a href="mailto:support@boa.com" class="text-warning">boa.com</a></p>
+
+        <h5 class="mt-4">🕘 Office Hours</h5>
+        <p class="text-white">Mon - Fri: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 1:00 PM</p>
+		
+		<h5 class="mt-4">🕘 Speak with a teller agent</h5>
+        <p class="text-white">Mon - Fri: 7:00 AM – 10:00 PM<br>Sat - Sun: 8:00 AM – 5:00 PM</p>
+       
+      </div>
+    </div>
+
+    <!-- Right Column: Replaced Content -->
+    <div class="col-lg-7">
+      <div class="bg-light p-4 rounded shadow text-center">
+        <h2 class="text-dark mb-4">Want to Reach Out?</h2>
+		<h5 class="bg-dark">💬 Let’s Talk</h5>
+        <p class="lead text-muted">We're ready to assist you with investment advice, banking services, or digital asset support. Our team will respond promptly to your inquiry.</p>
+        <img src="{% static 'assets/images/contact-us.jpg' %}" alt="Contact Us" class="img-fluid mt-4" style="max-width: 300px;">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

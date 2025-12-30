@@ -1,0 +1,189 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="description" content="" />
+  <meta name="author" content="TemplateMo" />
+  <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet" />
+
+  <title>{{ pagetitle }}</title>
+
+  <!-- Bootstrap core CSS -->
+  <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+
+  <!-- Additional CSS Files -->
+  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}" />
+  <link rel="stylesheet" href="{% static 'assets/css/templatemo-finance-business.css' %}" />
+  <link rel="stylesheet" href="{% static 'assets/css/owl.css' %}" />
+  
+  
+</head>
+
+<body style="background-color: #000; color: #fff;">
+
+  <!-- Header Top -->
+
+  <div class="sub-header bg-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-8 col-xs-12">
+          <ul class="left-info">
+            <li><img src="{% static 'assets/images/logo8.png' %}" alt="Logo" width="270" height="80"/></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <ul class="right-icons">
+            <li><a href="#"><i class="fa fa-bank bg-dark"></i></a></li>
+            <li><a href="#"><i class="fa fa-money bg-dark"></i></a></li>
+            <li><a href="#"><i class="fa fa-credit-card bg-dark"></i></a></li>
+            <li><a href="#"><i class="fa fa-behance bg-dark"></i></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+    
+
+
+  <!-- Navbar -->
+  {% if request.path != '/progress/' %}
+<header>
+  <nav class="navbar navbar-expand-lg">
+   
+    <div class="container">
+      <a class="navbar-brand" href="/"><h2></h2></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive"
+              aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav ml-auto">
+
+          {% if request.path == '/account-success/' or request.path == '/create/' %}
+
+            {% if request.user.is_authenticated %}
+              <li class="nav-item">
+                <form method="POST" action="{% url 'logout' %}" class="form-inline my-2 my-lg-0">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-danger">Logout</button>
+                </form>
+              </li>
+            {% endif %}
+          {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="/">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="/service">Our Services</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'pages:contactpage' %}">Contact us</a>
+            </li>
+
+            {% if request.user.is_authenticated %}
+              <li class="nav-item">
+                <form method="POST" action="{% url 'logout' %}" class="form-inline my-2 my-lg-0">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-outline-danger">Logout</button>
+                </form>
+              </li>
+            {% else %}
+              <li class="nav-item">
+                <a class="nav-link" href="{% url 'login' %}">Login/Signup</a>
+              </li>
+            {% endif %}
+          {% endif %}
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+{% endif %}
+
+
+  <!-- Page Content -->
+  {% block pagecontent %}
+  {% endblock %}
+
+  <!-- Footer -->
+ <!-- Footer -->
+<footer style="background-color: #111; color: #fff; padding: 60px 0;">
+  <div class="container">
+    <div class="row">
+	
+      <div class="col-md-3 footer-item">
+        <h4 class="text-primary">Bank of America</h4>
+        <p class="text-primary">Empowering your financial future through secure online banking, smart investments, vault services, and crypto trading.</p>
+        <ul class="social-icons mt-3">
+          <li><a href="#"><i class="fa fa-facebook text-white"></i></a></li>
+          <li><a href="#"><i class="fa fa-twitter text-white"></i></a></li>
+          <li><a href="#"><i class="fa fa-linkedin text-white"></i></a></li>
+          <li><a href="#"><i class="fa fa-behance text-white"></i></a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 footer-item">
+        <h4 class="text-primary">Services</h4>
+        <ul class="text-primarymenu-list">
+          <li><a href="#" class="text-primary-50">Online Banking</a></li>
+          <li><a href="#" class="text-primary-50">Vault Handling</a></li>
+          <li><a href="#" class="text-primary-50">Investment Plans</a></li>
+          <li><a href="#" class="text-primary-50">Loan Services</a></li>
+          <li><a href="#" class="text-primary-50">Crypto Trading</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 footer-item">
+        <h4 class="text-primary">Quick Links</h4>
+        <ul class="text-primarymenu-list">
+          <li><a href="{% url 'pages:aboutpage' %}" class="text-primary-50">About Us</a></li>
+          <li><a href="{% url 'pages:contactpage' %}" class="text-primary-50">Contact</a></li>
+          </li><a class="text-primary-50" href="{% url 'pages:dashboard' %}">Dashboard</a></li>
+          <li><a href="#" class="text-primary-50">FAQs</a></li>
+          <li><a href="#" class="text-primary-50">Privacy Policy</a></li>
+          <li><a href="#" class="text-primary-50">Terms & Conditions</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-3 footer-item">
+        <h4 class="text-primary">Office</h4>
+        <p class="text-primary">136 N. Los Robles Avenue Pasadena, CA 91101 Los Angeles<br>
+        California, USA<br>+1(210)917-5972<br>boa@boa.com</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sub-Footer -->
+<div class="sub-footer" style="background-color: #000; color: #aaa; padding: 20px 0;">
+  <div class="container text-center">
+    <p class="text-white menu-list"mb-0">© {{ now|date:"Y" }} boa. All rights reserved. 
+  </div>
+</div>
+
+  <!-- JavaScript -->
+  <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+  <script src="{% static 'assets/js/owl.js' %}"></script>
+  <script src="{% static 'assets/js/slick.js' %}"></script>
+  <script src="{% static 'assets/js/accordions.js' %}"></script>
+
+  <script>
+    let cleared = [0, 0, 0]; // clearing form fields
+    function clearField(t) {
+      if (!cleared[t.id]) {
+        cleared[t.id] = 1;
+        t.value = '';
+        t.style.color = '#fff';
+      }
+    }
+  </script>
+</body>
+</html>

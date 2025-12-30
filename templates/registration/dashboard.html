@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block pagecontent %}
+{% with dashboard=True %}
+
+
+    
+
+<div class="d-flex" id="wrapper">
+  
+  <!-- Sidebar -->
+  <div class="border-end bg-dark" id="sidebar-wrapper" style="min-height: 100vh; width: 250px;">
+    <div class="sidebar-heading text-white py-4 px-3">Admin Dashboard</div>
+    <div class="list-group list-group-flush">
+              <a href="{% url 'login' %}" class="list-group-item list-group-item-action bg-dark text-white">Create Account</a>
+
+    
+                    
+     
+	  <a href="/admin/auth/user/" class="list-group-item list-group-item-action bg-dark text-white">
+       Manage Users (Admin)
+        </a>
+      
+
+        <form method="POST" action="{% url 'logout' %}">
+		{% csrf_token %}
+      <button class="list-group-item list-group-item-action bg-dark text-white">Logout</button>
+	  </form>
+    </div>
+  </div>
+
+ 
+
+
+</div>
+</div>
+
+{% endwith %}
+{% endblock %}
